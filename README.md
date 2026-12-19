@@ -40,6 +40,13 @@ Wallets, budgets, savings goals, analytics, reminders and home screen widgets, a
 </table>
 </div>
 
+## Widgets
+
+<div align="center">
+<img src="docs/screenshots/09-widgets.jpg" width="360" alt="Pocketfy home screen widgets" />
+<br /><sub>Pocketfy Mini and Pocketfy Balance, with a quick add button on both</sub>
+</div>
+
 ## Features
 
 **Money**
