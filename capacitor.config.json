@@ -1,0 +1,16 @@
+{
+  "appId": "xyz.aone.pocketfy",
+  "appName": "Pocketfy",
+  "webDir": "dist",
+  "backgroundColor": "#090909",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_pocketfy",
+      "iconColor": "#F53E5F"
+    }
+  }
+}

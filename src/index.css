@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  html[data-theme="AMOLED Dark"],
+  body[data-theme="AMOLED Dark"] {
+    --bg-primary: #090909;
+    --bg-card: #171717;
+    --bg-secondary-card: #202020;
+    --bg-inner: #111111;
+    --bg-chip: #18181B;
+    --border-divider: #242424;
+    --border-inner: #1E1E1E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+    --toggle-off: #2A2A2E;
+    --accent-primary: #F53E5F;
+  }
+
+  html[data-theme="Dark"],
+  body[data-theme="Dark"] {
+    --bg-primary: #12141A;
+    --bg-card: #1C1F28;
+    --bg-secondary-card: #242834;
+    --bg-inner: #151820;
+    --bg-chip: #212530;
+    --border-divider: #2B2F3C;
+    --border-inner: #252936;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --toggle-off: #333846;
+  }
+
+  html[data-theme="Light"],
+  body[data-theme="Light"] {
+    --bg-primary: #F2F4F8;
+    --bg-card: #FFFFFF;
+    --bg-secondary-card: #F1F5F9;
+    --bg-inner: #F4F6FA;
+    --bg-chip: #ECEFF5;
+    --border-divider: #E2E6EF;
+    --border-inner: #E5E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --toggle-off: #CBD5E1;
+  }
+}
+
+@font-face {
+  font-family: 'Comic Sans MS';
+  src: local('Comic Sans MS'),
+       local('Comic Sans'),
+       url('/assets/fonts/ComicSansMS.woff2') format('woff2'),
+       url('/assets/fonts/ComicSansMS.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root,
+  html[data-font="Default"],
+  body[data-font="Default"] {
+    --app-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --app-mono-family: 'JetBrains Mono', monospace;
+  }
+
+  html[data-font="Monospace"],
+  body[data-font="Monospace"] {
+    --app-font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --app-mono-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html[data-font="Comic Sans"],
+  body[data-font="Comic Sans"] {
+    --app-font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+    --app-mono-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--app-font-family, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    overscroll-behavior: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--app-mono-family, 'JetBrains Mono', monospace);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+
+.pocketfy-brand-logo,
+.pocketfy-brand-logo * {
+  font-family: var(--app-font-family, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+  word-spacing: normal;
+}
+
+html[lang="ar"],
+html[lang="ar"] *:not(.pocketfy-brand-logo):not(.pocketfy-brand-logo *),
+html[lang="ur"],
+html[lang="ur"] *:not(.pocketfy-brand-logo):not(.pocketfy-brand-logo *) {
+  letter-spacing: 0px !important;
+}
+
+.font-preview-default {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-variation-settings: normal !important;
+}
+
+.font-preview-monospace {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-variation-settings: normal !important;
+}
+
+.font-preview-comic-sans {
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif !important;
+  font-variation-settings: normal !important;
+}
+
+/* ============================================================================
+   DARK THEME OVERRIDES (Slate-Charcoal Dark vs AMOLED Pitch Black)
+   ============================================================================ */
+html[data-theme="Dark"] .bg-\[\#090909\],
+html[data-theme="Dark"] .bg-\[\#0B0B0C\],
+html[data-theme="Dark"] .bg-\[\#0D0D0E\],
+html[data-theme="Dark"] .bg-\[\#0E0E10\] {
+  background-color: #12141A !important;
+}
+
+html[data-theme="Dark"] .bg-\[\#171717\],
+html[data-theme="Dark"] .bg-\[\#161618\],
+html[data-theme="Dark"] .bg-\[\#161619\],
+html[data-theme="Dark"] .bg-\[\#141416\],
+html[data-theme="Dark"] .bg-\[\#141417\] {
+  background-color: #1C1F28 !important;
+}
+
+html[data-theme="Dark"] .bg-\[\#141414\]\/95,
+html[data-theme="Dark"] .bg-\[\#151518\]\/95 {
+  background-color: rgba(28, 31, 40, 0.95) !important;
+}
+
+html[data-theme="Dark"] .bg-\[\#121212\],
+html[data-theme="Dark"] .bg-\[\#121214\],
+html[data-theme="Dark"] .bg-\[\#121215\],
+html[data-theme="Dark"] .bg-\[\#111111\],
+html[data-theme="Dark"] .bg-\[\#111113\],
+html[data-theme="Dark"] .bg-\[\#101010\],
+html[data-theme="Dark"] .bg-\[\#101012\],
+html[data-theme="Dark"] .bg-\[\#131315\] {
+  background-color: #151820 !important;
+}
+
+html[data-theme="Dark"] .border-\[\#232323\],
+html[data-theme="Dark"] .border-\[\#242424\],
+html[data-theme="Dark"] .border-\[\#262626\],
+html[data-theme="Dark"] .border-\[\#1E1E1E\],
+html[data-theme="Dark"] .border-\[\#1E1E20\],
+html[data-theme="Dark"] .border-\[\#1C1C1C\],
+html[data-theme="Dark"] .border-\[\#222225\],
+html[data-theme="Dark"] .border-\[\#252528\] {
+  border-color: #2B2F3C !important;
+}
+
+html[data-theme="Dark"] .bg-\[\#242424\],
+html[data-theme="Dark"] .bg-\[\#262626\],
+html[data-theme="Dark"] .bg-\[\#222222\],
+html[data-theme="Dark"] .bg-\[\#1C1C1F\] {
+  background-color: #232734 !important;
+}
+
+/* ============================================================================
+   LIGHT THEME OVERRIDES (Clean Daylight Theme Across Entire App)
+   ============================================================================ */
+html[data-theme="Light"] .bg-\[\#090909\],
+html[data-theme="Light"] .bg-\[\#0B0B0C\],
+html[data-theme="Light"] .bg-\[\#0E0E10\] {
+  background-color: #F2F4F8 !important;
+}
+
+html[data-theme="Light"] .bg-\[\#171717\],
+html[data-theme="Light"] .bg-\[\#161618\],
+html[data-theme="Light"] .bg-\[\#161619\],
+html[data-theme="Light"] .bg-\[\#141416\],
+html[data-theme="Light"] .bg-\[\#141417\] {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="Light"] .bg-\[\#141414\]\/95,
+html[data-theme="Light"] .bg-\[\#151518\]\/95 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme="Light"] .bg-\[\#121212\],
+html[data-theme="Light"] .bg-\[\#121214\],
+html[data-theme="Light"] .bg-\[\#121215\],
+html[data-theme="Light"] .bg-\[\#111111\],
+html[data-theme="Light"] .bg-\[\#111113\],
+html[data-theme="Light"] .bg-\[\#101010\],
+html[data-theme="Light"] .bg-\[\#101012\],
+html[data-theme="Light"] .bg-\[\#131315\],
+html[data-theme="Light"] .bg-\[\#181818\],
+html[data-theme="Light"] .bg-\[\#191919\],
+html[data-theme="Light"] .bg-\[\#19191D\],
+html[data-theme="Light"] .bg-\[\#1B1B1B\],
+html[data-theme="Light"] .bg-\[\#1B1B1E\],
+html[data-theme="Light"] .bg-\[\#1C1C1F\],
+html[data-theme="Light"] .bg-\[\#1C1C20\],
+html[data-theme="Light"] .bg-\[\#1E1E1E\],
+html[data-theme="Light"] .bg-\[\#1E1E22\],
+html[data-theme="Light"] .bg-\[\#1F1F1F\],
+html[data-theme="Light"] .bg-\[\#1F1F23\],
+html[data-theme="Light"] .bg-\[\#202020\],
+html[data-theme="Light"] .bg-\[\#202024\],
+html[data-theme="Light"] .bg-\[\#202025\],
+html[data-theme="Light"] .bg-\[\#222225\],
+html[data-theme="Light"] .bg-\[\#222226\] {
+  background-color: #F3F5F9 !important;
+}
+
+html[data-theme="Light"] .bg-\[\#262629\],
+html[data-theme="Light"] .bg-\[\#2A2A2A\],
+html[data-theme="Light"] .bg-\[\#2A2A2D\],
+html[data-theme="Light"] .bg-\[\#2A2A2E\],
+html[data-theme="Light"] .bg-\[\#2A2A2F\] {
+  background-color: #E2E6EF !important;
+}
+
+html[data-theme="Light"] .bg-\[\#2C161A\],
+html[data-theme="Light"] .bg-\[\#36191E\],
+html[data-theme="Light"] .bg-\[\#1E1417\] {
+  background-color: rgba(245, 62, 95, 0.12) !important;
+}
+
+html[data-theme="Light"] .bg-\[\#242424\],
+html[data-theme="Light"] .bg-\[\#262626\],
+html[data-theme="Light"] .bg-\[\#222222\] {
+  background-color: #E5E8F0 !important;
+}
+
+html[data-theme="Light"] .border-\[\#232323\],
+html[data-theme="Light"] .border-\[\#242424\],
+html[data-theme="Light"] .border-\[\#262626\],
+html[data-theme="Light"] .border-\[\#1E1E1E\],
+html[data-theme="Light"] .border-\[\#1E1E20\],
+html[data-theme="Light"] .border-\[\#1E1E22\],
+html[data-theme="Light"] .border-\[\#1C1C1C\],
+html[data-theme="Light"] .border-\[\#222222\],
+html[data-theme="Light"] .border-\[\#222225\],
+html[data-theme="Light"] .border-\[\#222226\],
+html[data-theme="Light"] .border-\[\#222227\],
+html[data-theme="Light"] .border-\[\#242427\],
+html[data-theme="Light"] .border-\[\#242428\],
+html[data-theme="Light"] .border-\[\#252528\],
+html[data-theme="Light"] .border-\[\#252529\],
+html[data-theme="Light"] .border-\[\#25252A\],
+html[data-theme="Light"] .border-\[\#25252B\],
+html[data-theme="Light"] .border-\[\#262629\],
+html[data-theme="Light"] .border-\[\#26262A\],
+html[data-theme="Light"] .border-\[\#26262B\],
+html[data-theme="Light"] .border-\[\#27272D\],
+html[data-theme="Light"] .border-\[\#28282C\],
+html[data-theme="Light"] .border-\[\#28282E\],
+html[data-theme="Light"] .border-\[\#2A2A2A\],
+html[data-theme="Light"] .border-\[\#2A2A2E\],
+html[data-theme="Light"] .border-\[\#2A2A2F\],
+html[data-theme="Light"] .border-\[\#2C2C2E\],
+html[data-theme="Light"] .border-\[\#2C2C30\],
+html[data-theme="Light"] .border-\[\#2C2C32\],
+html[data-theme="Light"] .border-\[\#2C2C34\],
+html[data-theme="Light"] .border-\[\#2E2E34\],
+html[data-theme="Light"] .border-\[\#303036\],
+html[data-theme="Light"] .border-\[\#323238\] {
+  border-color: #E2E6EF !important;
+}
+
+html[data-theme="Light"] .border-t.border-\[\#222225\] {
+  border-top-color: #E5E8F0 !important;
+}
+
+html[data-theme="Light"] .text-white:not([style*="background-color"]):not(.keep-white) {
+  color: #0F172A !important;
+}
+
+html[data-theme="Light"] [style*="background-color"] .text-white,
+html[data-theme="Light"] .keep-white,
+html[data-theme="Light"] .keep-white * {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="Light"] .text-\[\#E4E4E7\],
+html[data-theme="Light"] .text-\[\#D4D4D8\],
+html[data-theme="Light"] .text-\[\#B8B8C0\],
+html[data-theme="Light"] .text-\[\#B4B4BC\] {
+  color: #1E293B !important;
+}
+
+html[data-theme="Light"] .text-\[\#A6A6A6\],
+html[data-theme="Light"] .text-\[\#A1A1AA\],
+html[data-theme="Light"] .text-\[\#9E9EA6\],
+html[data-theme="Light"] .text-\[\#9A9AA2\],
+html[data-theme="Light"] .text-\[\#9A9A9E\],
+html[data-theme="Light"] .text-\[\#8E8E8E\],
+html[data-theme="Light"] .text-\[\#8E8E93\],
+html[data-theme="Light"] .text-\[\#8A8A8A\],
+html[data-theme="Light"] .text-\[\#8A8A92\],
+html[data-theme="Light"] .text-\[\#84848D\],
+html[data-theme="Light"] .text-\[\#7E7E87\],
+html[data-theme="Light"] .text-\[\#7D7D85\],
+html[data-theme="Light"] .text-\[\#787882\],
+html[data-theme="Light"] .text-\[\#787880\],
+html[data-theme="Light"] .text-\[\#73737B\],
+html[data-theme="Light"] .text-\[\#737373\] {
+  color: #64748B !important;
+}
+
+html[data-theme="Dark"] .profile-inner-row-card {
+  background: linear-gradient(180deg, #171A23 0%, #13161E 100%) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html[data-theme="Dark"] .profile-inner-icon-box {
+  background-color: #0E1016 !important;
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-theme="Light"] .profile-inner-row-card {
+  background: linear-gradient(180deg, #F6F8FC 0%, #EFF2F8 100%) !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-theme="Light"] .profile-inner-icon-box {
+  background-color: #E5EAF3 !important;
+  border-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A3A3A;
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+/* No text selection / copy popup anywhere except real inputs */
+html, body, * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
