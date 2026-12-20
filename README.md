@@ -72,6 +72,38 @@ Wallets, budgets, savings goals, analytics, reminders and home screen widgets, a
 - Eight accent colors and selectable fonts
 - Haptic feedback on key actions
 
+## Languages and currencies
+
+**19 languages**
+
+| | | | |
+|---|---|---|---|
+| English | বাংলা (Bangla) | हिन्दी (Hindi) | اردو (Urdu) |
+| العربية (Arabic) | Español | Français | Deutsch |
+| Italiano | Português | Русский (Russian) | Türkçe |
+| 中文 (Chinese) | 日本語 (Japanese) | 한국어 (Korean) | Bahasa Indonesia |
+| Malay | Thai | Vietnamese | |
+
+Arabic and Urdu switch the layout to right to left.
+
+**11 currencies**
+
+| Code | Currency | Symbol |
+|---|---|---|
+| USD | US Dollar | $ |
+| BDT | Bangladeshi Taka | ৳ |
+| EUR | Euro | € |
+| GBP | British Pound | £ |
+| INR | Indian Rupee | ₹ |
+| JPY | Japanese Yen | ¥ |
+| PKR | Pakistani Rupee | ₨ |
+| AED | UAE Dirham | د.إ |
+| SAR | Saudi Riyal | ﷼ |
+| MYR | Malaysian Ringgit | RM |
+| SGD | Singapore Dollar | S$ |
+
+Language and currency can be chosen during setup and changed later from Edit Profile.
+
 ## Install
 
 1. Open the [Releases](../../releases/latest) page and download `Pocketfy.apk`.

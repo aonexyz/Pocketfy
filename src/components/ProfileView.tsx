@@ -802,49 +802,23 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               />
             </div>
 
-            {/* Horizontal Default Avatar Selection Row */}
-            <div className="flex items-center justify-center gap-2.5 mt-4">
-              {(['user', 'crown', 'shield', 'sparkles', 'terminal'] as const).map(
-                (preset) => {
-                  const selected =
-                    !editAvatarUrl && editAvatarPreset === preset;
-                  return (
-                    <motion.button
-                      key={preset}
-                      type="button"
-                      whileTap={{ scale: 0.9 }}
-                      animate={{ scale: selected ? 1.06 : 1 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        triggerHaptic('light');
-                        setEditAvatarUrl('');
-                        setEditAvatarPreset(preset);
-                      }}
-                      aria-label={`Select ${preset} avatar`}
-                      className="w-[40px] h-[40px] rounded-full border flex items-center justify-center transition-colors"
-                      style={{
-                        backgroundColor: selected
-                          ? accentColor
-                          : 'var(--bg-inner)',
-                        borderColor: selected
-                          ? accentColor
-                          : 'var(--border-inner)',
-                        boxShadow: selected
-                          ? `0 4px 12px ${accentColor}40`
-                          : 'none',
-                      }}
-                    >
-                      {renderAvatarGlyph(
-                        preset,
-                        17.5,
-                        selected ? '#FFFFFF' : 'var(--text-secondary)'
-                      )}
-                    </motion.button>
-                  );
-                }
-              )}
-            </div>
+            {editAvatarUrl && (
+              <div className="flex justify-center mt-3">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    triggerHaptic('light');
+                    setEditAvatarUrl('');
+                    setEditAvatarPreset('user');
+                  }}
+                  className="text-[12.5px] font-bold px-4 h-[34px] rounded-full border border-[#2A2A2A] bg-[#1B1B1B] text-[#A1A1AA]"
+                >
+                  Remove photo
+                </motion.button>
+              </div>
+            )}
           </div>
 
           {/* Name Label & Input */}
