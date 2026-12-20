@@ -37,8 +37,13 @@ jobs:
         with:
           name: Pocketfy-APK
           path: Pocketfy.apk
-      - name: Publish release
+      - name: Attach APK to release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" Pocketfy.apk --title "Pocketfy ${GITHUB_REF_NAME}" --generate-notes
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" Pocketfy.apk --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" Pocketfy.apk --title "Pocketfy ${GITHUB_REF_NAME}" --generate-notes
+          fi
